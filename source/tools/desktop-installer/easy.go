@@ -183,7 +183,7 @@ func perform(in request) outcome {
 		return fail(err)
 	}
 	if in.CheckOnly {
-		replaced, err := replacedMenuBackups(runner, selection, true)
+		replaced, err := replacedMenuBackups(runner, selection, in.Fullscreen)
 		if err != nil {
 			return fail(err)
 		}
@@ -195,7 +195,7 @@ func perform(in request) outcome {
 		}
 		return outcome{State: "checked", Message: fmt.Sprintf("%s (%s). Gateway: %s. Selected connectors are available.\n%s", result.Version, result.Display, target.Gateway, result.Result)}
 	}
-	backup, err := installReplacing(runner, target.Gateway, result.screen, false, true, selection...)
+	backup, err := installReplacing(runner, target.Gateway, result.screen, false, in.Fullscreen, selection...)
 	if err != nil {
 		if backup != "" {
 			return fail(fmt.Errorf("%w. Head-unit transaction folder %s", err, backup))

@@ -379,6 +379,41 @@ func TestInspectionAllowsUnverifiedFrameworksAndChecksActivePanel(t *testing.T) 
 	}
 }
 
+func TestStandaloneExhaustFlapCanBeSelectedIndependently(t *testing.T) {
+	selection, err := choose([]string{"ExhaustFlap"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(selection) != 1 || selection[0].name != "ExhaustFlap" ||
+		selection[0].connector != "105" || selection[0].worker != "exhaust-flap-worker-qnx" {
+		t.Fatalf("unexpected standalone selection: %#v", selection)
+	}
+}
+
+func TestInstallingStandaloneExhaustFlapKeepsMhdMapsInstalled(t *testing.T) {
+	dir := t.TempDir()
+	mhd := filepath.Join(dir, "Plugins", "MhdMaps")
+	if err := os.MkdirAll(mhd, 0755); err != nil {
+		t.Fatal(err)
+	}
+	marker := []byte("keep MHD+")
+	if err := os.WriteFile(filepath.Join(mhd, "keep.txt"), marker, 0644); err != nil {
+		t.Fatal(err)
+	}
+	selection, err := choose([]string{"ExhaustFlap"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := installReplacing(shellFixture{dir: dir}, "169.254.21.3",
+		panel{1440, 540}, false, false, selection...); err != nil {
+		t.Fatal(err)
+	}
+	got, err := os.ReadFile(filepath.Join(mhd, "keep.txt"))
+	if err != nil || !bytes.Equal(got, marker) {
+		t.Fatalf("installing Exhaust Flap changed MHD+ Suite: %v", err)
+	}
+}
+
 func TestAppSelectionPublishesOnlyChosenApps(t *testing.T) {
 	selection, err := choose([]string{"BoostDeck", "EngineCodes"})
 	if err != nil {
