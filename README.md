@@ -18,7 +18,7 @@ Full-screen mode detects 800 × 480, 960 × 480, 1280 × 480, 1440 × 540 or 192
 
 The same macOS and Windows installer now includes 12 native EntryNav2 menus. Choose **EntryNav2 (early beta)** and enter the head unit IP and its existing SSH password over wired ENET. The installer selects matching builds for W2408C1R, Q2051B1R and C1643D1R, with a beta fallback for unrecognized framework pairs. EntryNav2 uses the native iDrive view under **My Vehicle** on 1280 × 480 or 6.5-inch 800 × 480 displays. Select the panel size in the installer.
 
-The available apps include BoostDeck, ShiftDeck, WarmDeck, LaunchDeck, HybridDeck, Engine Fault Codes, Road Jet, BEAMer, MHD+ Suite, Bootmod3 Suite, MG Flasher, and experimental xDrive Control. Vehicle data and tuning functions depend on the corresponding ECU and tune.
+The available apps include BoostDeck, ShiftDeck, WarmDeck, LaunchDeck, HybridDeck, Engine Fault Codes, Road Jet, BEAMer, standalone Exhaust Flap, MHD+ Suite, Bootmod3 Suite, MG Flasher, and experimental xDrive Control. Vehicle data and tuning functions depend on the corresponding ECU and tune.
 
 ## Replacing older apps and future updates
 
@@ -36,7 +36,7 @@ Full-screen ID6 adds **My Vehicle → ID6 App Updates**. That menu will be used 
 - **WarmDeck** shows engine oil, coolant, and transmission temperatures, with targets of 85, 75, and 40 °C. It estimates the warm-up time when current readings show a rising trend, and displays an advisory RPM guide while warming up. It reads only while open. The temperature targets are WarmDeck's display thresholds. [WarmDeck package](packages/warmdeck.zip)
 - **LaunchDeck** times 0–60 and 60–130 mph or 0–100 and 100–200 km/h. The menu shows a green **Ready** check, **Measuring** during a run, and the last three results for each mode. Display resolution is 0.01 s, with measurement precision limited by OBD speed sampling. [LaunchDeck package](packages/launchdeck.zip)
 - **ShiftDeck** displays live speed, an RPM bar, and shift lights with a selectable RPM threshold. Press **OPTIONS** to switch between mph and km/h. The readout updates in 10 RPM steps. The shift-light target is adjustable from 6,000 to 8,000 RPM in 100 RPM steps.
-- **MHD+ Suite** offers four map slots and puts **Exhaust Flap** and **Max Cooling** under **Options**. The main screen shows the last map and Max Cooling settings accepted by the DME during the current app session.
+- **MHD+ Suite** offers four map slots and **Max Cooling** under **Options**. Exhaust Flap is a separate app with independent installation and removal. The main screen shows the last map and Max Cooling settings accepted by the DME during the current app session.
 - **HybridDeck** displays plug-in hybrid battery charge, health, power, voltage, current, and temperatures. [HybridDeck package](packages/hybriddeck.zip)
 - **MG Flasher** offers map slots, burble slots, and Max Cooling. [MG Flasher package](packages/mgflasher.zip)
 - **Bootmod3 Suite** is a control menu for compatible CustomROM tunes. It offers four map slots, exhaust flap control, Active Sound, and burble presets.

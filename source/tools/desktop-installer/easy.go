@@ -26,10 +26,6 @@ func choose(names []string) ([]plugin, error) {
 
 func selectMenus(names []string, removal bool) ([]plugin, error) {
 	available := apps
-	if removal {
-		available = append(append([]plugin(nil), apps...),
-			plugin{name: "ExhaustFlap", connector: "120"})
-	}
 	var selected []plugin
 	seen := map[string]bool{}
 	for _, name := range names {

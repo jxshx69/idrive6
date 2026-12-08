@@ -2,7 +2,7 @@
 
 ## Select the apps
 
-Ask the owner for their choice of **MHD+ Suite** or **Bootmod3 Suite**, and whether they want **xDrive Control (experimental)**. Install only the selected tuning menu. Install xDrive Control (experimental) only when selected. BoostDeck, ShiftDeck, and Engine Fault Codes are independent apps.
+Ask the owner for their choice of **MHD+ Suite**, **Bootmod3 Suite**, or **MG Flasher**, and whether they want the independent **Exhaust Flap** app or **xDrive Control (experimental)**. Install only the selected tuning menu and optional apps. BoostDeck, ShiftDeck, Engine Fault Codes, and Exhaust Flap are independent apps.
 
 ## Identify the car
 
@@ -28,7 +28,7 @@ development while a matching legacy entitlement is unavailable.
 
 ## Stage and verify
 
-Download and extract the selected packages from [packages/](packages/). The dashboard ZIP contains BoostDeck, ShiftDeck, EngineCodes, and MhdMaps. Exhaust Flap is under MHD+ Suite → Options and uses the same gateway-ip.txt setting. When updating MhdMaps, move its earlier standalone ExhaustFlap plugin folder to the backup outside Plugins. Include MhdMaps only for the MHD choice. Bootmod3Suite and XDriveControl are separate ZIPs. MG Flasher (connector 116) and HybridDeck (connector 117) also have separate packages. Read their package notes for module and tune constraints. **DSC_25 0F1860 with LMV 0F1480 requires the engine running. The supported G-series DSCs require the engine off. All mode changes require confirmed Park and zero speed.** Install neither when the owner declines them.
+Download and extract the selected packages from [packages/](packages/). The dashboard ZIP contains BoostDeck, ShiftDeck, EngineCodes, and MhdMaps. Build Exhaust Flap separately as `libExhaustFlap.so` plus `exhaust-flap-worker-qnx`, with its generated manifest, XML, and image archive. The desktop staging script takes these files from `source/native/out` and `source/native/manifests`. Its gateway setting is stored in the app's own `gateway-ip.txt`. MHD+ Suite no longer includes or launches the flap worker. Include MhdMaps only for the MHD choice. Bootmod3Suite and XDriveControl are separate ZIPs. MG Flasher (connector 116) and HybridDeck (connector 117) also have separate packages. Read their package notes for module and tune constraints. **DSC_25 0F1860 with LMV 0F1480 requires the engine running. The supported G-series DSCs require the engine off. All mode changes require confirmed Park and zero speed.** Install neither when the owner declines them.
 
 Inventory /var/opt/hmi/data/ID5/Plugins for conflicting names and connector IDs. Back up any prior version being replaced to a separate directory outside Plugins. Stage complete app folders outside Plugins, upload over confirmed SSH, set the workers executable, and compare each readback with its local file before moving the folders into Plugins. Verify the final paths and bytes, and tell the owner where backups were saved. If anything fails, restore the previous folders before restarting. Do not add a second copy of an app.
 
@@ -48,8 +48,8 @@ Each app is one folder under /var/opt/hmi/data/ID5/Plugins. Keep each folder int
 | BoostDeck | BoostDeck |
 | ShiftDeck | ShiftDeck |
 | Engine Fault Codes | EngineCodes |
-| MHD+ Suite (with Exhaust Flap and Max Cooling) | MhdMaps |
-| Exhaust Flap from earlier standalone builds | ExhaustFlap |
+| MHD+ Suite (map switching and Max Cooling) | MhdMaps |
+| Standalone Exhaust Flap | ExhaustFlap |
 | Bootmod3 Suite | Bootmod3Suite |
 | MG Flasher | MgFlasher |
 | HybridDeck | HybridDeck |
