@@ -12,11 +12,7 @@
       <raAction id="22" />
       <raAction id="23" />
       <raAction id="24" />
-      <hmiAction id="12" target="102" />
       <hmiAction id="13" target="103" />
-      <raAction id="25" />
-      <raAction id="26" />
-      <raAction id="27" />
       <raAction id="28" />
       <raAction id="29" />
     </actions>
@@ -26,7 +22,6 @@
       <imageIdModel id="60" imageId="56000" />
       <imageIdModel id="61" imageId="56001" />
       <imageIdModel id="62" imageId="56002" />
-      <raDataModel id="51" modelType="Richtext" />
       <raDataModel id="52" modelType="Richtext" />
       <imageIdModel id="63" imageId="56010" />
       <imageIdModel id="64" imageId="56012" />
@@ -108,75 +103,8 @@
           </label>
         </components>
         <optionComponents>
-          <button id="312" action="12" text="Exhaust Flap" />
           <button id="313" action="13" text="Max Cooling" />
         </optionComponents>
-      </hmiState>
-      <hmiState id="102" parentId="100" text="Exhaust Flap">
-        <components>
-          <image id="230" model="66">
-            <properties>
-              <property id="20" value="52" />
-              <property id="21" value="130" />
-              <property id="9" value="320" />
-              <property id="10" value="168" />
-              <property id="2" value="false" />
-              <property id="3" value="true" />
-            </properties>
-          </image>
-          <button id="215" action="26" imageModel="65">
-            <properties>
-              <property id="20" value="52" />
-              <property id="21" value="130" />
-              <property id="9" value="320" />
-              <property id="10" value="168" />
-            </properties>
-          </button>
-          <image id="231" model="67">
-            <properties>
-              <property id="20" value="384" />
-              <property id="21" value="130" />
-              <property id="9" value="320" />
-              <property id="10" value="168" />
-              <property id="2" value="false" />
-              <property id="3" value="true" />
-            </properties>
-          </image>
-          <button id="216" action="25" imageModel="65">
-            <properties>
-              <property id="20" value="384" />
-              <property id="21" value="130" />
-              <property id="9" value="320" />
-              <property id="10" value="168" />
-            </properties>
-          </button>
-          <image id="232" model="68">
-            <properties>
-              <property id="20" value="716" />
-              <property id="21" value="130" />
-              <property id="9" value="320" />
-              <property id="10" value="168" />
-              <property id="2" value="false" />
-              <property id="3" value="true" />
-            </properties>
-          </image>
-          <button id="217" action="27" imageModel="65">
-            <properties>
-              <property id="20" value="716" />
-              <property id="21" value="130" />
-              <property id="9" value="320" />
-              <property id="10" value="168" />
-            </properties>
-          </button>
-          <label id="321" model="51">
-            <properties>
-              <property id="20" value="35" />
-              <property id="21" value="360" />
-              <property id="9" value="1020" />
-              <property id="10" value="50" />
-            </properties>
-          </label>
-        </components>
       </hmiState>
       <hmiState id="103" parentId="100" text="Max Cooling">
         <components>

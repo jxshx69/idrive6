@@ -16,7 +16,7 @@ assets: | build
 	unzip -p ../../packages/dashboard.zip BoostDeck/BoostDeck_ALL_Images.zip > build/boostdeck-base-images.zip
 	$(PYTHON) ../tools/make_boostdeck_extended.py --images build/boostdeck-base-images.zip --images-out build/BoostDeck_ALL_Images.zip
 	mv build/BoostDeck_ALL_Images.zip manifests/
-	@set -e; for app in MhdMaps ShiftDeck; do \
+	@set -e; for app in MhdMaps ShiftDeck ExhaustFlap; do \
 		name=$${app}_ALL_Images.zip; \
 		unzip -p ../../packages/dashboard.zip "$$app/$$name" > "build/$$name"; \
 		mv "build/$$name" manifests/; \

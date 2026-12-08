@@ -271,6 +271,7 @@ var apps = []plugin{
 	{"BoostDeck", "boostdeck-collector-qnx", "100"},
 	{"ShiftDeck", "shift-deck-qnx", "104"},
 	{"MhdMaps", "mhd-maps-qnx", "103"},
+	{"ExhaustFlap", "exhaust-flap-worker-qnx", "105"},
 	{"Bootmod3Suite", "bootmod3-qnx", "111"},
 	{"MgFlasher", "mgflasher-qnx", "116"},
 	{"EngineCodes", "engine-codes-qnx", "102"},
@@ -362,9 +363,6 @@ func (p plugin) executables() []string {
 		return nil
 	}
 
-	if p.name == "MhdMaps" {
-		return []string{p.worker, "exhaust-flap-worker-qnx"}
-	}
 	return []string{p.worker}
 }
 
@@ -768,9 +766,6 @@ func publicationScriptWithBackups(tx string, replaced []string, selection ...plu
 			worker = "-"
 		}
 		names = append(names, app.name+":"+worker)
-		if app.name == "MhdMaps" && !slices.Contains(replaced, "ExhaustFlap:") {
-			names = append(names, "ExhaustFlap:")
-		}
 	}
 	return menuTransactionScript(tx, append(names, replaced...))
 }

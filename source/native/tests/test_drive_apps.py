@@ -64,6 +64,10 @@ class DriveAppsTest(unittest.TestCase):
                 raise errors[0]
             return getattr(result, stream)
 
+    def test_exhaust_flap_worker_is_independent_and_sends_one_request(self):
+        result = self.run_worker("exhaust-flap", ["--flap", "1"], [("2f6060fd03142328", ["6f60fd"])])
+        self.assertEqual(result, "Confirmed: Exhaust open\n")
+
     def test_map_two_has_only_one_request_and_requires_matching_echo(self):
         result = self.run_worker("mhd-maps", ["--map", "2"],
                                  [("2f0101", ["7f2f78", "6f0100", "6f0101"])])

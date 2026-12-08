@@ -8,7 +8,6 @@ namespace {
 const unsigned kMapPoll = 0x4d48444du;
 const unsigned kMapClear = 0x4d484443u;
 const char kMapWorker[] = "/var/opt/hmi/data/ID5/Plugins/MhdMaps/mhd-maps-qnx";
-const char kFlapWorker[] = "/var/opt/hmi/data/ID5/Plugins/MhdMaps/exhaust-flap-worker-qnx";
 }
 
 class MhdMaps : public bmw::PluginApp {
@@ -49,11 +48,6 @@ class MhdMaps : public bmw::PluginApp {
         updateModel(63u,bmw::ImageID(!strcmp(reply,"Accepted by DME: Max Cooling off") ? 56011u : 56010u));
         updateModel(64u,bmw::ImageID(!strcmp(reply,"Accepted by DME: Max Cooling on") ? 56013u : 56012u));
     }
-    void flapTiles(const char* selected) {
-        updateModel(66u,bmw::ImageID(!strcmp(selected,"Confirmed: Exhaust open") ? 56201u : 56200u));
-        updateModel(67u,bmw::ImageID(!strcmp(selected,"Confirmed: Exhaust auto") ? 56203u : 56202u));
-        updateModel(68u,bmw::ImageID(!strcmp(selected,"Confirmed: Exhaust closed") ? 56205u : 56204u));
-    }
     void reap() {
         if (child_<=0) return;
         pid_t ended=waitpid(child_,0,WNOHANG);
@@ -85,7 +79,6 @@ class MhdMaps : public bmw::PluginApp {
         const char* mode=Function==1 ? "--map" : Function==2 ? "--flap" : "--cooling";
         const DiagnosticGateway gateway("/var/opt/hmi/data/ID5/Plugins/MhdMaps/gateway-ip.txt");
         const char* worker=kMapWorker;
-        if (Function==2) worker=kFlapWorker;
         const char* args[]={worker,"--host",gateway.host(),mode,argument,0};
         if (fcntl(channel[0],F_SETFL,O_NONBLOCK)>=0 &&
             fcntl(channel[0],F_SETFD,FD_CLOEXEC)>=0 && fcntl(channel[1],F_SETFD,FD_CLOEXEC)>=0)
@@ -131,19 +124,12 @@ public:
         addHandler(23u,action);
         action.m_exec=&Action::execImpl<MhdMaps,&MhdMaps::selectMap<4,1> >;
         addHandler(24u,action);
-        action.m_exec=&Action::execImpl<MhdMaps,&MhdMaps::selectMap<0,2> >;
-        addHandler(25u,action);
-        action.m_exec=&Action::execImpl<MhdMaps,&MhdMaps::selectMap<1,2> >;
-        addHandler(26u,action);
-        action.m_exec=&Action::execImpl<MhdMaps,&MhdMaps::selectMap<2,2> >;
-        addHandler(27u,action);
         action.m_exec=&Action::execImpl<MhdMaps,&MhdMaps::selectMap<0,3> >;
         addHandler(28u,action);
         action.m_exec=&Action::execImpl<MhdMaps,&MhdMaps::selectMap<1,3> >;
         addHandler(29u,action);
         status("");
         coolingTiles("");
-        flapTiles("");
         showAcceptedSettings();
         if (child_>0) postPoll();
         return true;
@@ -164,7 +150,6 @@ public:
                 result_[used_]=0;
                 rememberAcceptedSettings();
                 if (resultModel_==52u) coolingTiles(result_);
-                if (resultModel_==51u && !strncmp(result_,"Confirmed: Exhaust ",19)) flapTiles(result_);
                 status(used_ ? result_ : "No result received from the diagnostic worker.");
                 if (!strncmp(result_,"Confirmed: ",11) || !strncmp(result_,"Accepted by DME: Map ",21))
                     postStatusEvent(kMapClear,3500u);

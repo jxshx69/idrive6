@@ -170,6 +170,50 @@ def map_app():
             archive.writestr(ZipInfo(f"{identifier}.png"),data.getvalue(),ZIP_DEFLATED)
 
 
+
+def exhaust_flap_app():
+    """Generate the standalone Exhaust Flap RHMI app and its three selectable tiles."""
+    name = "ExhaustFlap"
+    doc, actions, models, states, page = entry(name, "Exhaust Flap", 209, 105, 100, images=True)
+    for action in (25, 26, 27):
+        ET.SubElement(actions, "raAction", id=str(action))
+    ET.SubElement(models, "raDataModel", id="51", modelType="Richtext")
+    ET.SubElement(models, "imageIdModel", id="65", imageId="56206")
+    content = ET.SubElement(page, "components")
+    for index, (label, action, x) in enumerate((("Open", 26, 52), ("Auto", 25, 384), ("Closed", 27, 716))):
+        model = 66 + index
+        ET.SubElement(models, "imageIdModel", id=str(model), imageId=str(56200 + index * 2))
+        image = ET.SubElement(content, "image", id=str(230 + index), model=str(model))
+        position(image, x, 130, 320, 168)
+        props = image.find("properties")
+        ET.SubElement(props, "property", id="2", value="false")
+        ET.SubElement(props, "property", id="3", value="true")
+        button = ET.SubElement(content, "button", id=str(215 + index), action=str(action), imageModel="65")
+        position(button, x, 130, 320, 168)
+    position(ET.SubElement(content, "label", id="321", model="51"), 35, 360, 1020, 50)
+    save(doc, f"{name}.xml")
+
+    font_path = Path("/System/Library/Fonts/Supplemental/Arial.ttf")
+    font = ImageFont.truetype(str(font_path) if font_path.is_file() else "DejaVuSans.ttf", 36)
+    with ZipFile(ROOT / f"{name}_ALL_Images.zip", "w", ZIP_DEFLATED) as archive:
+        for index, label in enumerate(("Open", "Auto", "Closed")):
+            for selected in (False, True):
+                image = Image.new("RGBA", (320, 168), "#101820")
+                draw = ImageDraw.Draw(image)
+                outline = "#4f9b72" if selected else "#536273"
+                draw.rounded_rectangle((3, 3, 316, 164), radius=12, fill="#192633",
+                                       outline=outline, width=5 if selected else 2)
+                draw.text((160, 84), label, font=font, anchor="mm", fill="#f2f5f8")
+                data = BytesIO()
+                image.save(data, format="PNG", optimize=True)
+                archive.writestr(ZipInfo(f"{56200 + index * 2 + int(selected)}.png"), data.getvalue())
+        transparent = Image.new("RGBA", (1, 1))
+        data = BytesIO()
+        transparent.save(data, format="PNG")
+        archive.writestr("56206.png", data.getvalue())
+
+
 if __name__=="__main__":
     shift_app()
     map_app()
+    exhaust_flap_app()

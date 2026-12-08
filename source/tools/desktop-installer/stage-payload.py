@@ -15,7 +15,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 from PIL import Image
 
 GROUPS = {
-    "dashboard": ("BoostDeck", "ShiftDeck", "EngineCodes", "MhdMaps"),
+    "dashboard": ("BoostDeck", "ShiftDeck", "EngineCodes", "MhdMaps", "ExhaustFlap"),
     "bootmod3": ("Bootmod3Suite",),
     "mgflasher": ("MgFlasher",),
     "hybriddeck": ("HybridDeck",),
@@ -26,7 +26,7 @@ GROUPS = {
     "warmdeck": ("WarmDeck",),
 }
 COMPACT = {"BoostDeck", "ShiftDeck", "EngineCodes", "MhdMaps", "Bootmod3Suite", "MgFlasher",
-           "LaunchDeck", "WarmDeck", "HybridDeck", "XDriveControl"}
+           "LaunchDeck", "WarmDeck", "HybridDeck", "XDriveControl", "ExhaustFlap"}
 GEOMETRY = re.compile(rb'(<property id=")(9|10|20|21)(" value=")(-?\d+)(")')
 COMPACT_PANELS = ((800, 480), (960, 480))
 
