@@ -123,13 +123,28 @@ def stage(repo, qnx_fileops, installer, fullscreen=None, entrynav=None):
                 if directory.exists():
                     shutil.rmtree(directory)
                 directory.mkdir(parents=True)
-                for name in archive.namelist():
-                    if not name.startswith(app + "/") or len(Path(name).parts) != 2 or name.endswith("/"):
-                        continue
-                    data = archive.read(name)
-                    if sha256(data).hexdigest() != sums[name]:
-                        raise ValueError(f"Checksum mismatch for {name}")
-                    (directory / Path(name).name).write_bytes(data)
+                if app == "ExhaustFlap":
+                    # This app is built independently of the dashboard package so MHD+ never
+                    # needs to carry its worker or plugin library.
+                    standalone = {
+                        "ExhaustFlap.manifest": repo / "source/native/manifests/ExhaustFlap.manifest",
+                        "ExhaustFlap.xml": repo / "source/native/manifests/ExhaustFlap.xml",
+                        "ExhaustFlap_ALL_Images.zip": repo / "source/native/manifests/ExhaustFlap_ALL_Images.zip",
+                        "libExhaustFlap.so": repo / "source/native/out/libExhaustFlap.so",
+                        "exhaust-flap-worker-qnx": repo / "source/native/out/exhaust-flap-worker-qnx",
+                    }
+                    for name, source in standalone.items():
+                        if not source.is_file() or source.stat().st_size == 0:
+                            raise ValueError(f"Missing standalone Exhaust Flap build input: {source}")
+                        shutil.copyfile(source, directory / name)
+                else:
+                    for name in archive.namelist():
+                        if not name.startswith(app + "/") or len(Path(name).parts) != 2 or name.endswith("/"):
+                            continue
+                        data = archive.read(name)
+                        if sha256(data).hexdigest() != sums[name]:
+                            raise ValueError(f"Checksum mismatch for {name}")
+                        (directory / Path(name).name).write_bytes(data)
                 if app not in COMPACT:
                     continue
                 xml = directory / f"{app}.xml"

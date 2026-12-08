@@ -71,12 +71,12 @@ class MhdMaps : public bmw::PluginApp {
         reap();
         if (pipe_>=0 || child_>0) return true;
         ++generation_; // a prior result's dismissal cannot erase this request
-        resultModel_=Function==5 ? 50u : 49u+Function;
+        resultModel_=Function==1 ? 50u : 52u;
         if (Function==3) coolingTiles("");
         int channel[2];
         if (pipe(channel)<0) { status("Could not start map request"); return true; }
         const char argument[]={static_cast<char>('0'+Value),0};
-        const char* mode=Function==1 ? "--map" : Function==2 ? "--flap" : "--cooling";
+        const char* mode=Function==1 ? "--map" : "--cooling";
         const DiagnosticGateway gateway("/var/opt/hmi/data/ID5/Plugins/MhdMaps/gateway-ip.txt");
         const char* worker=kMapWorker;
         const char* args[]={worker,"--host",gateway.host(),mode,argument,0};
@@ -92,8 +92,7 @@ class MhdMaps : public bmw::PluginApp {
         pipe_=channel[0];
         used_=0;
         char message[32];
-        if (Function==1 && strcmp(mode,"--status")) snprintf(message,sizeof message,"Requesting map %u...",Value);
-        else if (Function==5) snprintf(message,sizeof message,"Reading current map...");
+        if (Function==1) snprintf(message,sizeof message,"Requesting map %u...",Value);
         else snprintf(message,sizeof message,"Sending request...");
         status(message);
         postPoll();
@@ -151,7 +150,7 @@ public:
                 rememberAcceptedSettings();
                 if (resultModel_==52u) coolingTiles(result_);
                 status(used_ ? result_ : "No result received from the diagnostic worker.");
-                if (!strncmp(result_,"Confirmed: ",11) || !strncmp(result_,"Accepted by DME: Map ",21))
+                if (!strncmp(result_,"Accepted by DME: Map ",21))
                     postStatusEvent(kMapClear,3500u);
             }
         }

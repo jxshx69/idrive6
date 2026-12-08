@@ -305,7 +305,7 @@ var fullscreenCompanions = []plugin{
 var fullscreenReplacedMenus = []plugin{
 	{"BoostDeck", "", "100"}, {"ShiftDeck", "", "104"}, {"MhdMaps", "", "103"},
 	{"EngineCodes", "", "102"}, {"RoadJet", "", "217"}, {"BEAMer", "", "218"},
-	{"LaunchDeck", "", "120"}, {"WarmDeck", "", "115"}, {"ExhaustFlap", "", "120"},
+	{"LaunchDeck", "", "120"}, {"WarmDeck", "", "115"},
 	{"AppUpdates", "", "121"},
 	{"HudTest", "", "107"},
 	{"ID6AirPlayLab", "", "230"},

@@ -1,4 +1,4 @@
-"""Generate RHMI resources for the standalone ShiftDeck and MHD Maps apps."""
+"""Generate RHMI resources for ShiftDeck, MHD Maps, and standalone Exhaust Flap."""
 from pathlib import Path
 from io import BytesIO
 from xml.etree import ElementTree as ET

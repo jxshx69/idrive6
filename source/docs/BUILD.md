@@ -51,6 +51,7 @@ shasum -a 256 native/frameworks/*.so
 
 ```sh
 python3 -m pip install Pillow
+make -C native assets
 sh native/build.sh
 ```
 
